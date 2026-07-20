@@ -1,14 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  audienceOptions,
   createDraftSource,
   createQualityReport,
   createSkillPlan,
+  deliveryModes,
   studioTemplates,
 } from './lib/studioData.js'
 import './styles.css'
 
-const STORAGE_KEY = 'glyde-studio-state-v1'
+const STORAGE_KEY = 'glyde-studio-state-v2'
 const DEFAULT_SERVER_URL = 'http://localhost:4177'
 
 function readStoredState() {
@@ -28,15 +30,22 @@ function createInitialState() {
   const stored = readStoredState()
   const selectedTemplateId = stored.selectedTemplateId || studioTemplates[0].id
   const selectedTemplate = studioTemplates.find((template) => template.id === selectedTemplateId) || studioTemplates[0]
+  const audience = stored.audience || ''
+  const deliveryMode = stored.deliveryMode || ''
   const brief = stored.brief || selectedTemplate.defaultBrief
   const drafts = stored.drafts || {}
+  const intentReady = Boolean(audience && deliveryMode)
 
   return {
     selectedTemplateId: selectedTemplate.id,
+    audience,
+    deliveryMode,
     brief,
     drafts: {
       ...drafts,
-      [selectedTemplate.id]: drafts[selectedTemplate.id] || createDraftSource({ template: selectedTemplate, brief }).source,
+      [selectedTemplate.id]: drafts[selectedTemplate.id] || (intentReady
+        ? createDraftSource({ audience, brief, deliveryMode, template: selectedTemplate }).source
+        : ''),
     },
   }
 }
@@ -47,7 +56,7 @@ function StatusPill({ tone = 'neutral', children }) {
 
 function App() {
   const [state, setState] = useState(createInitialState)
-  const [sourceTab, setSourceTab] = useState('source')
+  const [sourceTab, setSourceTab] = useState('brief')
   const [session, setSession] = useState(null)
   const [sessionError, setSessionError] = useState('')
   const [isCreatingSession, setIsCreatingSession] = useState(false)
@@ -57,14 +66,23 @@ function App() {
     [state.selectedTemplateId],
   )
 
-  const draftSource = state.drafts[selectedTemplate.id] || createDraftSource({ template: selectedTemplate, brief: state.brief }).source
+  const intentReady = Boolean(state.audience && state.deliveryMode)
+
+  const draftSource = state.drafts[selectedTemplate.id] || ''
   const skillPlan = useMemo(
-    () => createSkillPlan({ brief: state.brief, template: selectedTemplate, source: draftSource }).skills,
-    [draftSource, selectedTemplate, state.brief],
+    () => intentReady
+      ? createSkillPlan({
+          audience: state.audience,
+          brief: state.brief,
+          deliveryMode: state.deliveryMode,
+          template: selectedTemplate,
+        })
+      : null,
+    [intentReady, selectedTemplate, state.audience, state.brief, state.deliveryMode],
   )
   const qualityReport = useMemo(
-    () => createQualityReport({ source: draftSource, template: selectedTemplate }),
-    [draftSource, selectedTemplate],
+    () => createQualityReport({ source: draftSource, deliveryMode: state.deliveryMode, template: selectedTemplate }),
+    [draftSource, selectedTemplate, state.deliveryMode],
   )
 
   useEffect(() => {
@@ -79,10 +97,14 @@ function App() {
       brief: current.brief || nextTemplate.defaultBrief,
       drafts: {
         ...current.drafts,
-        [nextTemplate.id]: current.drafts[nextTemplate.id] || createDraftSource({
-          template: nextTemplate,
-          brief: current.brief || nextTemplate.defaultBrief,
-        }).source,
+        [nextTemplate.id]: current.drafts[nextTemplate.id] || (current.audience && current.deliveryMode
+          ? createDraftSource({
+              audience: current.audience,
+              template: nextTemplate,
+              brief: current.brief || nextTemplate.defaultBrief,
+              deliveryMode: current.deliveryMode,
+            }).source
+          : ''),
       },
     }))
     setSession(null)
@@ -96,12 +118,26 @@ function App() {
     }))
   }
 
+  function updateIntent(field, value) {
+    setState((current) => ({
+      ...current,
+      [field]: value,
+    }))
+  }
+
   function regenerateDraft() {
+    if (!intentReady)
+      return
     setState((current) => ({
       ...current,
       drafts: {
         ...current.drafts,
-        [selectedTemplate.id]: createDraftSource({ template: selectedTemplate, brief: current.brief }).source,
+        [selectedTemplate.id]: createDraftSource({
+          audience: current.audience,
+          brief: current.brief,
+          deliveryMode: current.deliveryMode,
+          template: selectedTemplate,
+        }).source,
       },
     }))
   }
@@ -152,7 +188,7 @@ function App() {
         </div>
         <nav className="topbar-actions" aria-label="Studio actions">
           <a href={selectedTemplate.deckPath} target="_blank" rel="noreferrer">Open deck</a>
-          <button type="button" onClick={regenerateDraft}>Regenerate source</button>
+          <button type="button" onClick={regenerateDraft} disabled={!intentReady}>Regenerate source</button>
           <button type="button" className="primary-action" onClick={createSession} disabled={isCreatingSession}>
             {isCreatingSession ? 'Starting...' : 'Start live session'}
           </button>
@@ -165,8 +201,8 @@ function App() {
           <h1>Write source, preview the deck, keep the web-native ceiling.</h1>
         </div>
         <p>
-          Glyde keeps Slidev as the product format and gives AI a clean workspace: skills, theme tokens,
-          reusable components, hosted interactions, and quality checks.
+          Start with audience and delivery mode. Then shape concise copy, evidence, visuals, and motion into
+          editable Slidev source.
         </p>
       </section>
 
@@ -213,40 +249,88 @@ function App() {
               value={draftSource}
               onChange={(event) => updateDraft(event.target.value)}
               aria-label="Editable Slidev source"
+              disabled={!intentReady}
+              placeholder="Answer the audience and delivery questions before drafting source."
             />
           )}
 
           {sourceTab === 'brief' && (
             <div className="brief-editor">
-              <label htmlFor="deck-brief">Deck brief</label>
-              <textarea
-                id="deck-brief"
-                value={state.brief}
-                onChange={(event) => updateBrief(event.target.value)}
-              />
-              <button type="button" onClick={regenerateDraft}>Generate deterministic draft</button>
+              <section className="intent-question">
+                <label htmlFor="deck-audience"><span>1</span> Who is the presentation for?</label>
+                <select
+                  id="deck-audience"
+                  value={state.audience}
+                  onChange={(event) => updateIntent('audience', event.target.value)}
+                  required
+                >
+                  <option value="" disabled>Choose the audience</option>
+                  {audienceOptions.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+              </section>
+
+              <fieldset className="intent-question">
+                <legend><span>2</span> How will they consume it?</legend>
+                <div className="delivery-options">
+                  {deliveryModes.map((mode) => (
+                    <button
+                      key={mode.value}
+                      type="button"
+                      className={state.deliveryMode === mode.value ? 'is-active' : ''}
+                      onClick={() => updateIntent('deliveryMode', mode.value)}
+                    >
+                      <strong>{mode.label}</strong>
+                      <small>{mode.description}</small>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <section className="intent-question intent-question--brief">
+                <label htmlFor="deck-brief"><span>3</span> What should the deck accomplish?</label>
+                <textarea
+                  id="deck-brief"
+                  value={state.brief}
+                  onChange={(event) => updateBrief(event.target.value)}
+                />
+              </section>
+              <button type="button" onClick={regenerateDraft} disabled={!intentReady}>
+                {intentReady ? 'Generate focused draft' : 'Answer the first two questions'}
+              </button>
             </div>
           )}
 
           {sourceTab === 'plan' && (
             <div className="plan-view">
-              {skillPlan.map((item) => (
-                <article key={item.id} className="plan-row">
-                  <span>{item.order}</span>
-                  <div>
-                    <strong>{item.name}</strong>
-                    <p>{item.reason}</p>
+              {skillPlan ? (
+                <>
+                  <div className="intent-summary">
+                    <span>{skillPlan.intent.deliveryMode}</span>
+                    <strong>{skillPlan.intent.audience}</strong>
                   </div>
-                </article>
-              ))}
+                  {skillPlan.skills.map((item) => (
+                    <article key={item.id} className="plan-row">
+                      <span>{item.order}</span>
+                      <div>
+                        <strong>{item.name}</strong>
+                        <p>{item.reason}</p>
+                      </div>
+                    </article>
+                  ))}
+                </>
+              ) : (
+                <p className="intent-empty">Complete questions 1 and 2 in the Brief tab before Glyde builds a plan.</p>
+              )}
             </div>
           )}
         </section>
 
-        <section className="workbench-panel preview-panel" aria-label="Live preview">
+        <section className="workbench-panel preview-panel" aria-label="Reference preview">
           <div className="panel-header">
             <div>
-              <p className="eyebrow">{selectedTemplate.kicker}</p>
+              <p className="eyebrow">Reference preview · {selectedTemplate.kicker}</p>
               <h2>{selectedTemplate.title}</h2>
             </div>
             <StatusPill tone={qualityReport.score >= 85 ? 'good' : 'warn'}>{qualityReport.score}% ready</StatusPill>
@@ -330,7 +414,7 @@ function App() {
           <ul>
             <li>Developer-first Studio over drag-and-drop canvas.</li>
             <li>Browser drafts over database persistence.</li>
-            <li>LLM-ready harness with deterministic fallback.</li>
+            <li>Structured authoring contract with deterministic fallback.</li>
             <li>Local session simulation before production hosting.</li>
           </ul>
         </section>

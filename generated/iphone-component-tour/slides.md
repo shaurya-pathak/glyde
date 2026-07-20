@@ -3,6 +3,8 @@ theme: default
 title: "iPhone 3D Component Tour"
 titleTemplate: '%s'
 author: "Glyde"
+glydeAudience: "Developers, founders, and product teams evaluating web-native presentation quality"
+glydeDeliveryMode: "presented"
 download: false
 fonts:
   sans: Inter
@@ -183,7 +185,7 @@ defaults:
     </div>
   </div>
   <div class="glyde-card">
-    <p class="glyde-eyebrow">what it proves</p>
+    <p class="glyde-eyebrow">runtime evidence</p>
     <h2 class="!mt-2">A deck can choreograph a live 3D model.</h2>
     <p class="!mb-0">The model is rendered by WebGL inside Slidev, not exported as video or static imagery.</p>
   </div>
@@ -191,6 +193,7 @@ defaults:
 
 ---
 class: p-0 glyde-slide
+transition: fade
 ---
 
 <section class="iphone-keynote-slide">
@@ -208,6 +211,7 @@ class: p-0 glyde-slide
 
 ---
 class: p-0 glyde-slide
+transition: fade
 ---
 
 <section class="iphone-keynote-slide">
@@ -225,6 +229,7 @@ class: p-0 glyde-slide
 
 ---
 class: p-0 glyde-slide
+transition: fade
 ---
 
 <section class="iphone-keynote-slide">
@@ -242,6 +247,7 @@ class: p-0 glyde-slide
 
 ---
 class: p-0 glyde-slide
+transition: fade
 ---
 
 <section class="iphone-keynote-slide">

@@ -1,6 +1,8 @@
 {
   "title": "Week 1 Foundation: Interactive Linear Functions",
   "author": "Glyde",
+  "audience": "Secondary-school learners encountering slope-intercept form",
+  "deliveryMode": "presented",
   "description": "A controlled Slidev proof deck generated from JSON, with a reusable equation component as the main interaction.",
   "slides": [
     {

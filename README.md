@@ -53,8 +53,14 @@ npm run epiq:preview
 Generate a native Slidev deck:
 
 ```bash
-npm run glyde:generate -- --slug demo --brief "Create a short interactive product demo deck for Glyde, a tool that makes Slidev easier through AI skills and hosted polling."
+npm run glyde:generate -- \
+  --audience "Product and engineering leaders" \
+  --delivery presented \
+  --slug demo \
+  --brief "Show how Glyde raises the quality ceiling for web-native presentations."
 ```
+
+Audience and delivery mode are required. Use `presented` for a speaker-led deck and `viewed` for a self-guided deck.
 
 Preview the generated demo:
 
@@ -99,6 +105,30 @@ http://localhost:4177/join/<joinCode>
 Slidev markdown remains the output format. Glyde owns the generation workflow, reusable component library, theme contract, quality checks, and hosted session state.
 
 Reference decks should demonstrate taste and capability. Generated decks should prove repeatability. Product code should live in `product/`, `scripts/`, and `server/`.
+
+## Presentation quality workflow
+
+Glyde starts with two questions, in order:
+
+1. Who is the audience?
+2. Will the deck be presented live or viewed asynchronously?
+
+Those answers change copy density, context, pacing, and how much belongs in speaker notes. The shared [presentation quality contract](product/guidance/presentation-quality.md) then applies four defaults:
+
+- One clear claim per slide; no repeated summaries or formulaic AI phrasing.
+- Charts for sourced quantitative comparisons and visuals for qualitative proof.
+- Meaningful visuals on at least half of substantive slides.
+- Persistent objects for sequences where continuity improves the story.
+
+The Studio quality report checks intent metadata, mode-specific density, visual coverage, long lists, unsupported numeric claims, and phrases such as “unlock the power” or “game-changing.”
+
+## Persistent objects between slides
+
+Slide content is normally mounted per page. A live object that must retain DOM, canvas, video, or WebGL state belongs in Slidev’s single-instance [`global-top.vue` or `global-bottom.vue` layer](https://sli.dev/features/global-layers).
+
+Glyde’s iPhone sequence generates a page-to-state map from the fixture and mounts one `IPhoneKeynoteStage`. Navigation changes its pose, scale, color, and highlight without recreating the Three.js scene. Motion is time-based and snaps to the destination when the viewer requests reduced motion.
+
+Use `global-bottom.vue` when slide copy should sit above the object and `global-top.vue` for intentional overlap. Export navigation-driven global layers with `slidev export --per-slide`.
 
 ## Week 1 Milestone
 

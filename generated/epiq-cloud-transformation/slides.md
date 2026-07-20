@@ -3,6 +3,8 @@ theme: default
 title: "Epiq Cloud and ERP Transformation Briefing"
 titleTemplate: '%s'
 author: "Glyde"
+glydeAudience: "Enterprise executives and technology leaders evaluating cloud and ERP modernization"
+glydeDeliveryMode: "presented"
 download: false
 fonts:
   sans: Inter

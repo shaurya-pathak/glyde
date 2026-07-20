@@ -93,6 +93,12 @@
       "button": "0 14px 30px rgba(1, 14, 208, 0.22)"
     }
   },
+  "motion": {
+    "copyTransition": "fade",
+    "persistentDurationMs": 900,
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "reducedMotion": "snap persistent objects to their destination state and remove decorative motion"
+  },
   "components": {
     "button": {
       "background": "#010ED0",
@@ -129,6 +135,11 @@
       "revealed": "#010ED0",
       "success": "#1DAE22",
       "warning": "#FF9800"
+    },
+    "chart": {
+      "surface": "#FFFFFF",
+      "track": "rgba(148, 163, 184, 0.20)",
+      "series": ["#010ED0", "#8B5CF6", "#10B981", "#F97316"]
     }
   },
   "slidePatterns": {
@@ -157,15 +168,29 @@
       "surface": "#FFFFFF",
       "accent": "#010ED0",
       "description": "Use interactive components inside restrained enterprise cards, not playful game-like panels."
+    },
+    "evidenceChart": {
+      "composition": "one explicit takeaway above a small, directly labeled chart with units and source",
+      "surface": "#FFFFFF",
+      "accent": "#010ED0"
+    },
+    "persistentObject": {
+      "composition": "one global object holds visual continuity while slide copy changes in reserved side regions",
+      "copyTransition": "fade",
+      "durationMs": 900
     }
   },
   "generationRules": [
+    "Confirm the audience and whether the deck is presented or viewed before drafting.",
     "Use native Slidev markdown, Vue components, CSS, and assets as the source format.",
     "Every generated deck should load this theme contract before skills write slides.",
     "Prefer crisp enterprise layouts: hero, service grid, metrics, process steps, comparison, case study, and interactive poll.",
     "Use primary blue for CTAs, active states, and important highlights only.",
     "Use green for success/positive state and orange for warning/attention state.",
     "Keep headings short and confident; use body copy for explanation.",
+    "Use charts for sourced quantitative comparisons and visuals for qualitative proof; do not invent data.",
+    "Avoid formulaic AI phrases, generic scaffolding, repeated summaries, and unnecessary detail.",
+    "Use a single global layer for persistent objects and animate state without remounting the object.",
     "Use white or light-gray backgrounds for most slides; reserve deep navy for section dividers or high-emphasis moments.",
     "Avoid adding a separate custom deck schema; skills should generate native Slidev source that obeys this theme."
   ]

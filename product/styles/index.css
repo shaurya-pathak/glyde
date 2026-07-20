@@ -699,6 +699,19 @@ body,
   height: 100%;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slidev-transition-duration: 0.001ms;
+  }
+
+  .iphone-keynote-stage,
+  .iphone-keynote-stage *,
+  .iphone-keynote-slide * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
 .iphone-keynote-slide {
   position: relative;
   display: grid;

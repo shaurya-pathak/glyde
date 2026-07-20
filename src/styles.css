@@ -295,6 +295,12 @@ a {
   tab-size: 2;
 }
 
+.source-editor:disabled {
+  cursor: not-allowed;
+  background: #f7f8fb;
+  color: #667085;
+}
+
 .brief-editor,
 .plan-view {
   min-height: 638px;
@@ -303,14 +309,17 @@ a {
 
 .brief-editor {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 12px;
+  align-content: start;
+  gap: 14px;
+  overflow: auto;
 }
 
 .brief-editor label,
+.brief-editor legend,
 .session-details label {
-  display: grid;
+  display: flex;
   gap: 7px;
+  align-items: center;
   color: #4d5665;
   font-size: 12px;
   font-weight: 900;
@@ -318,9 +327,70 @@ a {
   text-transform: uppercase;
 }
 
+.brief-editor label > span,
+.brief-editor legend > span {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 7px;
+  background: #3057d5;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.intent-question {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  border: 1px solid rgba(21, 24, 33, 0.11);
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 13px;
+}
+
+.intent-question select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgba(21, 24, 33, 0.14);
+  border-radius: 8px;
+  background: #fbfcff;
+  color: #151821;
+  padding: 9px 11px;
+}
+
+.delivery-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.delivery-options button {
+  display: grid;
+  gap: 4px;
+  border: 1px solid rgba(21, 24, 33, 0.12);
+  border-radius: 8px;
+  background: #f7f9fc;
+  color: #151821;
+  padding: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.delivery-options button.is-active {
+  border-color: #3057d5;
+  background: #eef3ff;
+  box-shadow: inset 0 0 0 1px #3057d5;
+}
+
+.delivery-options small {
+  color: #667085;
+  line-height: 1.3;
+}
+
 .brief-editor textarea {
   width: 100%;
-  min-height: 420px;
+  min-height: 180px;
   border: 1px solid rgba(21, 24, 33, 0.13);
   border-radius: 8px;
   background: #fbfcff;
@@ -330,11 +400,43 @@ a {
   outline: none;
 }
 
+.brief-editor > button:disabled,
+.topbar-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
 .plan-view {
   display: grid;
   align-content: start;
   gap: 10px;
   background: #fbfcff;
+}
+
+.intent-summary {
+  display: grid;
+  gap: 4px;
+  border: 1px solid rgba(48, 87, 213, 0.18);
+  border-radius: 8px;
+  background: #eef3ff;
+  color: #263d88;
+  padding: 12px;
+}
+
+.intent-summary span {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intent-empty {
+  margin: 0;
+  border: 1px dashed rgba(21, 24, 33, 0.2);
+  border-radius: 10px;
+  padding: 18px;
+  color: #667085;
+  line-height: 1.55;
 }
 
 .plan-row,

@@ -11,6 +11,7 @@
   "bugs": "https://github.com/shaurya-pathak/glyde/issues",
   "type": "module",
   "scripts": {
+    "test": "node scripts/studio-harness-smoke.mjs",
     "dev": "slidev examples/epiq-cloud-transformation/slides.md --open false",
     "build": "slidev build examples/epiq-cloud-transformation/slides.md",
     "export": "slidev export examples/epiq-cloud-transformation/slides.md",
@@ -34,6 +35,7 @@
     "epiq:preview": "node scripts/serve-static.mjs generated/epiq-cloud-transformation/dist 3032",
     "iphone:generate": "node scripts/generate-deck.mjs --input fixtures/iphone-component-tour.json --slug iphone-component-tour",
     "iphone:build": "slidev build generated/iphone-component-tour/slides.md",
+    "iphone:export": "slidev export generated/iphone-component-tour/slides.md --per-slide",
     "iphone:check-fit": "npm run iphone:build && node scripts/check-slide-fit.mjs --skip-build --dist generated/iphone-component-tour/dist",
     "iphone:preview": "node scripts/serve-static.mjs generated/iphone-component-tour/dist 3033",
     "glyde:server": "npm run dev --prefix server"

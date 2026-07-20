@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Glyde">
+  <rect width="64" height="64" rx="16" fill="#111827"/>
+  <path d="M47 24.5c-3.6-5.8-9.8-9.3-16.7-9.3-10.8 0-19.5 8.7-19.5 19.5s8.7 19.5 19.5 19.5c7.2 0 13.7-3.9 17.1-10.1V31.2H29.8v9.1h7.3v1.3a10.8 10.8 0 1 1 1.2-13.5z" fill="#f8fafc"/>
+  <circle cx="47" cy="17" r="6" fill="#22d3ee"/>
+</svg>
