@@ -1,6 +1,8 @@
 {
   "title": "iPhone 3D Component Tour",
   "author": "Glyde",
+  "audience": "Developers, founders, and product teams evaluating web-native presentation quality",
+  "deliveryMode": "presented",
   "description": "A generated Slidev deck that demonstrates a keynote-style Vite and Three.js iPhone hardware walkthrough.",
   "slides": [
     {
@@ -13,7 +15,7 @@
         "Vue state",
         "Slidev"
       ],
-      "proofEyebrow": "what it proves",
+      "proofEyebrow": "runtime evidence",
       "proofTitle": "A deck can choreograph a live 3D model.",
       "proofBody": "The model is rendered by WebGL inside Slidev, not exported as video or static imagery."
     },
@@ -21,6 +23,12 @@
       "type": "iphoneKeynote",
       "mode": "sequence",
       "activeId": "screen",
+      "pose": {
+        "x": 0.02,
+        "y": 0.08,
+        "z": 0
+      },
+      "durationMs": 850,
       "eyebrow": "01 / Display",
       "title": "The front glass comes alive",
       "body": "Slidev advances to the display chapter, the phone rotates forward, and the screen surface becomes the visual focus.",
@@ -37,6 +45,12 @@
       "type": "iphoneKeynote",
       "mode": "sequence",
       "activeId": "camera",
+      "pose": {
+        "x": 0.02,
+        "y": 2.7215926536,
+        "z": 0
+      },
+      "durationMs": 1100,
       "eyebrow": "02 / Camera",
       "title": "The camera system turns into view",
       "body": "The model spins to the rear hardware and settles, giving the presenter a clean moment to explain the lens cluster.",
@@ -53,6 +67,12 @@
       "type": "iphoneKeynote",
       "mode": "sequence",
       "activeId": "buttons",
+      "pose": {
+        "x": 0.04,
+        "y": -1.18,
+        "z": 0
+      },
+      "durationMs": 900,
       "eyebrow": "03 / Controls",
       "title": "Side controls get their own beat",
       "body": "The chassis rotates to a side profile and pauses on the physical controls instead of hiding them in a generic render.",
@@ -69,6 +89,13 @@
       "type": "iphoneKeynote",
       "mode": "sequence",
       "activeId": "connector",
+      "pose": {
+        "x": -0.72,
+        "y": 0.18,
+        "z": 0.05
+      },
+      "scale": 1.04,
+      "durationMs": 950,
       "eyebrow": "04 / Charging",
       "title": "Charging is the closing detail",
       "body": "The phone tips to the lower edge and stops on the connector, making the charging port the hero of the slide.",

@@ -1,6 +1,8 @@
 {
   "title": "Epiq Cloud and ERP Transformation Briefing",
   "author": "Glyde",
+  "audience": "Enterprise executives and technology leaders evaluating cloud and ERP modernization",
+  "deliveryMode": "presented",
   "description": "A generated Slidev executive briefing for Epiq, based on public positioning from epiqinfo.com.",
   "slides": [
     {

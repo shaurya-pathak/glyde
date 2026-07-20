@@ -2,17 +2,22 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as THREE from 'three'
 
-const props = defineProps<{
-  slideNo: number
-}>()
-
 type Chapter = {
   id: string
   color: string
   pose: { x: number, y: number, z: number }
+  scale?: number
+  durationMs?: number
 }
 
-const chapters: Record<number, Chapter> = {
+const props = withDefaults(defineProps<{
+  slideNo: number
+  chapters?: Record<number, Chapter>
+}>(), {
+  chapters: () => ({}),
+})
+
+const fallbackChapters: Record<number, Chapter> = {
   2: { id: 'screen', color: '#29B6F6', pose: { x: 0.02, y: 0.08, z: 0 } },
   3: { id: 'camera', color: '#8B5CF6', pose: { x: 0.02, y: Math.PI - 0.42, z: 0 } },
   4: { id: 'buttons', color: '#10B981', pose: { x: 0.04, y: -1.18, z: 0 } },
@@ -20,7 +25,10 @@ const chapters: Record<number, Chapter> = {
 }
 
 const canvas = ref<HTMLCanvasElement | null>(null)
-const activeChapter = computed(() => chapters[props.slideNo])
+const activeChapter = computed(() => {
+  const chapters = Object.keys(props.chapters).length > 0 ? props.chapters : fallbackChapters
+  return chapters[props.slideNo]
+})
 const visible = computed(() => Boolean(activeChapter.value))
 
 let renderer: THREE.WebGLRenderer | null = null
@@ -28,7 +36,13 @@ let scene: THREE.Scene | null = null
 let camera: THREE.PerspectiveCamera | null = null
 let phoneGroup: THREE.Group | null = null
 let resizeObserver: ResizeObserver | null = null
+let reducedMotionQuery: MediaQueryList | null = null
+let reducedMotionListener: ((event: MediaQueryListEvent) => void) | null = null
 let animationFrame = 0
+let lastFrameTime = 0
+let targetScale = 1
+let motionStrength = 5.2
+let reducedMotion = false
 const targetRotation = new THREE.Euler(0, 0, 0)
 const highlightMeshes = new Map<string, THREE.Object3D[]>()
 
@@ -171,6 +185,12 @@ function applyTargetFromSlide() {
   if (!chapter)
     return
   targetRotation.set(chapter.pose.x, chapter.pose.y, chapter.pose.z)
+  targetScale = chapter.scale ?? 1
+  motionStrength = 4.6 / Math.max(0.12, (chapter.durationMs ?? 900) / 1000)
+  if (reducedMotion && phoneGroup) {
+    phoneGroup.rotation.copy(targetRotation)
+    phoneGroup.scale.setScalar(targetScale)
+  }
 }
 
 function updateHighlight() {
@@ -215,9 +235,12 @@ function shortestAngleDelta(current: number, target: number) {
   return Math.atan2(Math.sin(target - current), Math.cos(target - current))
 }
 
-function animate() {
+function animate(time: number) {
   if (!renderer || !scene || !camera || !phoneGroup)
     return
+
+  const deltaSeconds = lastFrameTime ? Math.min(0.05, (time - lastFrameTime) / 1000) : 1 / 60
+  lastFrameTime = time
 
   if (canvas.value) {
     const rect = canvas.value.getBoundingClientRect()
@@ -225,19 +248,30 @@ function animate() {
       resize()
   }
 
-  phoneGroup.rotation.x += (targetRotation.x - phoneGroup.rotation.x) * 0.045
-  phoneGroup.rotation.y += shortestAngleDelta(phoneGroup.rotation.y, targetRotation.y) * 0.045
-  phoneGroup.rotation.z += (targetRotation.z - phoneGroup.rotation.z) * 0.045
+  const blend = reducedMotion ? 1 : 1 - Math.exp(-motionStrength * deltaSeconds)
+  phoneGroup.rotation.x += (targetRotation.x - phoneGroup.rotation.x) * blend
+  phoneGroup.rotation.y += shortestAngleDelta(phoneGroup.rotation.y, targetRotation.y) * blend
+  phoneGroup.rotation.z += (targetRotation.z - phoneGroup.rotation.z) * blend
+  const scale = phoneGroup.scale.x + (targetScale - phoneGroup.scale.x) * blend
+  phoneGroup.scale.setScalar(scale)
   updateHighlight()
   renderer.render(scene, camera)
   animationFrame = requestAnimationFrame(animate)
 }
 
-watch(() => props.slideNo, applyTargetFromSlide)
+watch(activeChapter, applyTargetFromSlide)
 
 onMounted(() => {
   if (!canvas.value)
     return
+
+  reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  reducedMotion = reducedMotionQuery.matches
+  reducedMotionListener = (event: MediaQueryListEvent) => {
+    reducedMotion = event.matches
+    applyTargetFromSlide()
+  }
+  reducedMotionQuery.addEventListener('change', reducedMotionListener)
 
   renderer = new THREE.WebGLRenderer({ canvas: canvas.value, antialias: true, alpha: true })
   scene = new THREE.Scene()
@@ -263,6 +297,10 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(animationFrame)
+  if (reducedMotionQuery && reducedMotionListener)
+    reducedMotionQuery.removeEventListener('change', reducedMotionListener)
+  reducedMotionQuery = null
+  reducedMotionListener = null
   resizeObserver?.disconnect()
   renderer?.dispose()
   scene?.traverse((object) => {
@@ -278,7 +316,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="iphone-keynote-stage" :class="{ 'is-visible': visible }">
+  <div
+    class="iphone-keynote-stage"
+    :class="{ 'is-visible': visible }"
+    :data-persistent-state="activeChapter?.id || 'hidden'"
+    aria-hidden="true"
+  >
     <canvas ref="canvas" class="iphone-keynote-stage__canvas" />
   </div>
 </template>

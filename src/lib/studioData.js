@@ -18,14 +18,39 @@ const themeContract = {
     monoFamily: '"IBM Plex Mono", "SFMono-Regular", Consolas, monospace',
   },
   generationRules: [
+    'Confirm audience and delivery mode before drafting.',
     'Generate native Slidev markdown with Vue component props.',
     'Prefer crisp enterprise layouts and short confident headings.',
+    'Use sourced charts and meaningful visuals instead of decorative filler.',
+    'Keep one persistent object mounted while slide state changes around it.',
+    'Reject formulaic AI phrases and unnecessary detail.',
     'Use primary blue for action or emphasis only.',
     'Keep slides editable instead of hiding content in custom schemas.',
   ],
 }
 
+export const audienceOptions = [
+  { value: 'executive', label: 'Executives and decision-makers' },
+  { value: 'technical', label: 'Developers and technical teams' },
+  { value: 'customer', label: 'Customers and prospects' },
+  { value: 'education', label: 'Learners and educators' },
+  { value: 'general', label: 'General audience' },
+]
+
+export const deliveryModes = [
+  { value: 'presented', label: 'Presented live', description: 'Sparse slides supported by a speaker.' },
+  { value: 'viewed', label: 'Viewed asynchronously', description: 'Self-contained slides read without narration.' },
+]
+
 export const studioSkills = [
+  {
+    id: 'presentation-brief',
+    name: 'Audience and Delivery Brief',
+    sourcePath: 'product/skills/presentation-brief.md',
+    components: [],
+    purpose: 'Lock the audience and delivery mode before slide planning begins.',
+    signals: ['audience', 'presented', 'viewed'],
+  },
   {
     id: 'title-slide',
     name: 'Title Slide',
@@ -74,6 +99,30 @@ export const studioSkills = [
     purpose: 'Close with one core idea, three takeaways, and a next demo action.',
     signals: ['takeaways', 'summary', 'next action'],
   },
+  {
+    id: 'evidence-chart',
+    name: 'Evidence Chart',
+    sourcePath: 'product/skills/evidence-chart.md',
+    components: ['EvidenceChart'],
+    purpose: 'Turn sourced quantitative comparisons into a directly labeled chart.',
+    signals: ['data', 'trend', 'growth', 'metrics', 'percentage', 'comparison'],
+  },
+  {
+    id: 'visual-story',
+    name: 'Visual Story',
+    sourcePath: 'product/skills/visual-story.md',
+    components: [],
+    purpose: 'Choose charts, diagrams, product UI, or imagery from the claim being made.',
+    signals: ['visual', 'diagram', 'image', 'product', 'system'],
+  },
+  {
+    id: 'persistent-object',
+    name: 'Persistent Object',
+    sourcePath: 'product/skills/persistent-object.md',
+    components: ['IPhoneKeynoteStage'],
+    purpose: 'Keep one object mounted while navigation drives its pose and highlight state.',
+    signals: ['persistent', 'continuity', 'keynote', 'sequence', 'animation'],
+  },
 ]
 
 export const studioTemplates = [
@@ -90,7 +139,7 @@ export const studioTemplates = [
     accent: '#e85d04',
     slideCount: 7,
     audience: 'developers, founders, and product teams',
-    defaultSkills: ['title-slide', 'two-column', 'section-divider', 'step-reveal', 'quick-poll', 'closing-summary'],
+    defaultSkills: ['presentation-brief', 'title-slide', 'two-column', 'section-divider', 'step-reveal', 'quick-poll', 'closing-summary', 'evidence-chart', 'visual-story', 'persistent-object'],
     tags: ['3d', 'product', 'keynote', 'component'],
     capabilities: ['Persistent global layer', 'Three.js component', 'Slide-driven choreography'],
   },
@@ -107,7 +156,7 @@ export const studioTemplates = [
     accent: '#168a4a',
     slideCount: 5,
     audience: 'learners and instructors',
-    defaultSkills: ['title-slide', 'step-reveal', 'quick-poll', 'closing-summary'],
+    defaultSkills: ['presentation-brief', 'title-slide', 'step-reveal', 'quick-poll', 'closing-summary', 'evidence-chart', 'visual-story'],
     tags: ['education', 'math', 'interaction'],
     capabilities: ['Guided reveal', 'Embedded exploration', 'Live check'],
   },
@@ -124,7 +173,7 @@ export const studioTemplates = [
     accent: '#3057d5',
     slideCount: 8,
     audience: 'developers, executives, and customer teams',
-    defaultSkills: ['title-slide', 'two-column', 'step-reveal', 'quick-poll', 'closing-summary'],
+    defaultSkills: ['presentation-brief', 'title-slide', 'two-column', 'step-reveal', 'quick-poll', 'closing-summary', 'evidence-chart', 'visual-story'],
     tags: ['enterprise', 'animation', 'brand', 'vite'],
     capabilities: ['Theme contract', 'Reactive components', 'Executive narrative'],
   },
@@ -142,10 +191,27 @@ export function getSkillById(skillId) {
   return studioSkills.find((skill) => skill.id === skillId) ?? null
 }
 
+export function normalizeIntent(input = {}, template = studioTemplates[0]) {
+  const audienceValue = cleanText(input.audience)
+  const deliveryMode = cleanText(input.deliveryMode).toLowerCase()
+  if (!audienceValue)
+    throw new Error('Choose an audience before planning the presentation.')
+  if (!deliveryModes.some(mode => mode.value === deliveryMode))
+    throw new Error('Choose whether the presentation will be presented live or viewed asynchronously.')
+  const audiencePreset = audienceOptions.find(option => option.value === audienceValue)
+
+  return {
+    audience: audiencePreset?.label || audienceValue,
+    audienceType: audiencePreset?.value || 'custom',
+    deliveryMode,
+  }
+}
+
 export function createSkillPlan(input = {}) {
   const options = typeof input === 'string' ? { brief: input } : input
-  const brief = cleanText(options.brief || getTemplateById(options.templateId).recommendedBrief)
   const template = options.template || getTemplateById(options.templateId)
+  const intent = normalizeIntent(options, template)
+  const brief = cleanText(options.brief || template.recommendedBrief)
   const briefTokens = tokenize(brief)
   const selectedIds = new Set(template.defaultSkills)
 
@@ -157,6 +223,10 @@ export function createSkillPlan(input = {}) {
     selectedIds.add('two-column')
   if (hasAny(briefTokens, ['chapter', 'section', 'shift', 'transition']))
     selectedIds.add('section-divider')
+  if (hasAny(briefTokens, ['data', 'trend', 'growth', 'metrics', 'percentage', 'percent', 'comparison']))
+    selectedIds.add('evidence-chart')
+  if (hasAny(briefTokens, ['persistent', 'continuity', 'keynote', 'sequence', 'animation']))
+    selectedIds.add('persistent-object')
 
   const orderedSkills = [...studioSkills]
     .filter((skill) => selectedIds.has(skill.id))
@@ -167,11 +237,12 @@ export function createSkillPlan(input = {}) {
     }))
 
   return {
-    id: stableId(`${template.id}:${brief}`),
+    id: stableId(`${template.id}:${intent.audience}:${intent.deliveryMode}:${brief}`),
     mode: options.mode || 'deterministic-fallback',
     brief,
     templateId: template.id,
     templateName: template.name,
+    intent,
     theme: {
       name: themeContract.name,
       sourcePath: themeContract.sourcePath,
@@ -180,10 +251,10 @@ export function createSkillPlan(input = {}) {
     },
     skills: orderedSkills,
     orchestration: [
-      'Normalize the brief and template selection.',
+      `Write for ${intent.audience} in ${intent.deliveryMode} mode.`,
       'Choose reusable skills before drafting copy.',
       'Render native Slidev markdown and trusted Vue component props.',
-      'Run local quality heuristics for structure, interaction, density, and theme alignment.',
+      'Run local quality checks for density, visual coverage, evidence, motion, and formulaic language.',
     ],
   }
 }
@@ -191,11 +262,16 @@ export function createSkillPlan(input = {}) {
 export function createDraftSource(input = {}) {
   const options = typeof input === 'string' ? { brief: input } : input
   const template = options.template || getTemplateById(options.templateId)
-  const plan = options.plan || createSkillPlan({ brief: options.brief || template.recommendedBrief, template })
+  const plan = options.plan || createSkillPlan({
+    audience: options.audience,
+    brief: options.brief || template.recommendedBrief,
+    deliveryMode: options.deliveryMode,
+    template,
+  })
   const title = cleanText(options.title || titleFromBrief(plan.brief, template))
   const deck = createDraftDeck({ ...options, title, template, plan })
   const source = renderDeckSource(deck)
-  const quality = createQualityReport(source)
+  const quality = createQualityReport({ source, deliveryMode: plan.intent.deliveryMode, template })
 
   return {
     mode: plan.mode,
@@ -207,8 +283,24 @@ export function createDraftSource(input = {}) {
   }
 }
 
-export function analyzeSource(source = '') {
-  const text = String(source || '')
+const slopPatterns = [
+  ['fast-paced-landscape', /\bin today['’]s fast[- ]paced (?:world|landscape)\b/i, 'Replace the generic fast-paced setup with the actual context.'],
+  ['unlock-the-power', /\bunlock (?:the )?(?:power|potential)\b/i, 'Name the concrete capability or outcome instead of “unlock the power.”'],
+  ['game-changing', /\bgame[- ]chang(?:ing|er)\b/i, 'Replace “game-changing” with specific evidence.'],
+  ['revolutionary', /\brevolutionary\b/i, 'Replace “revolutionary” with a measured claim.'],
+  ['seamlessly', /\bseamlessly\b/i, 'Describe the actual integration or transition.'],
+  ['delve-into', /\bdelve into\b/i, 'Start with the subject directly.'],
+  ['transformative-journey', /\btransformative journey\b/i, 'Use a concrete process or outcome instead of “transformative journey.”'],
+  ['generic-scaffold', /\b(?:why it matters|what it proves)\b/i, 'Replace generic scaffolding with the slide’s specific claim.'],
+]
+
+const meaningfulVisualPattern = /<(?:EvidenceChart|QuickPoll|StepReveal|DesmosEmbed|ViteShowcase|IPhone[A-Za-z0-9]*|img|svg|canvas|video)\b|```mermaid\b|<table\b/i
+
+export function analyzeSource(input = '', context = {}) {
+  const options = typeof input === 'string' ? { ...context, source: input } : input
+  const text = String(options.source || '')
+  const deliveryMode = options.deliveryMode === 'viewed' || /glydeDeliveryMode:\s*["']?viewed/i.test(text) ? 'viewed' : 'presented'
+  const densityLimit = deliveryMode === 'viewed' ? 100 : 65
   const slides = splitSlides(text)
   const componentMatches = [...text.matchAll(/<([A-Z][A-Za-z0-9]*)\b/g)].map((match) => match[1])
   const components = [...new Set(componentMatches)]
@@ -228,18 +320,47 @@ export function analyzeSource(source = '') {
 
   const denseSlides = wordsBySlide
     .map((count, index) => ({ count, slide: index + 1 }))
-    .filter((entry) => entry.count > 120)
+    .filter((entry) => entry.count > densityLimit)
   denseSlides.forEach((entry) => {
-    issueList.push(issue('dense-slide', 'warning', `Slide ${entry.slide} has about ${entry.count} words; split or tighten it.`))
+    issueList.push(issue('dense-slide', 'warning', `Slide ${entry.slide} has about ${entry.count} visible words; ${deliveryMode} mode targets ${densityLimit} or fewer.`))
   })
 
   if (components.includes('QuickPoll'))
     strengthList.push(signal('live-signal', 'QuickPoll is wired for local/live audience state.'))
-  else
-    issueList.push(issue('missing-live-signal', 'warning', 'Add one QuickPoll or equivalent live signal.'))
 
   if (components.includes('StepReveal'))
     strengthList.push(signal('progressive-disclosure', 'StepReveal gives the deck a controlled interaction.'))
+
+  if (/glydeAudience:\s*["']?[^\n"']+/i.test(text) && /glydeDeliveryMode:\s*["']?(?:presented|viewed)/i.test(text))
+    strengthList.push(signal('intent', `Audience and ${deliveryMode} delivery mode are recorded in frontmatter.`))
+  else
+    issueList.push(issue('missing-intent', 'warning', 'Record the audience and delivery mode before drafting.'))
+
+  const substantiveSlides = slides
+    .map((slide, index) => ({ index, slide }))
+    .filter(({ index, slide }) => index > 0 && !/background:\s*#0A0D31|section-divider/i.test(slide))
+  const visualSlides = substantiveSlides.filter(({ slide }) => meaningfulVisualPattern.test(slide))
+  const visualCoverage = substantiveSlides.length ? visualSlides.length / substantiveSlides.length : 0
+  if (visualCoverage >= 0.5)
+    strengthList.push(signal('visual-coverage', `${Math.round(visualCoverage * 100)}% of substantive slides contain a meaningful visual or interaction.`))
+  else
+    issueList.push(issue('low-visual-coverage', 'warning', `Only ${Math.round(visualCoverage * 100)}% of substantive slides contain a meaningful visual; target at least 50%.`))
+
+  if (components.includes('EvidenceChart'))
+    strengthList.push(signal('evidence-chart', 'Quantitative evidence uses the accessible EvidenceChart component.'))
+
+  const qualityText = text.replace(/<style>[\s\S]*?<\/style>/gi, ' ')
+  const detectedSlop = slopPatterns.filter(([, pattern]) => pattern.test(qualityText))
+  detectedSlop.forEach(([id, , message]) => issueList.push(issue(`slop-${id}`, 'warning', message)))
+
+  slides.forEach((slide, index) => {
+    const itemCount = (slide.match(/<li\b|^\s*[-*]\s+/gim) || []).length
+    if (itemCount > 5)
+      issueList.push(issue('long-list', 'warning', `Slide ${index + 1} has ${itemCount} list items; keep a single list to five or fewer.`))
+    const stripped = stripMarkup(slide)
+    if (index > 0 && /\b\d+(?:,\d{3})*(?:\.\d+)?%\b/.test(stripped) && !meaningfulVisualPattern.test(slide))
+      issueList.push(issue('unsupported-quantified-claim', 'info', `Slide ${index + 1} makes a quantified claim without a chart, table, or visible source.`))
+  })
 
   if (!/glyde-|--glyde-|#010ED0|#0A0D31/.test(text))
     issueList.push(issue('weak-theme-link', 'info', 'Reference the Glyde theme tokens or classes for stronger visual continuity.'))
@@ -249,12 +370,13 @@ export function analyzeSource(source = '') {
   if (/\bTODO\b|\blorem ipsum\b/i.test(text))
     issueList.push(issue('placeholder-copy', 'warning', 'Replace placeholder copy before previewing with reviewers.'))
 
-  const componentScore = components.includes('QuickPoll') ? 15 : 0
-  const revealScore = components.includes('StepReveal') ? 10 : 0
+  const componentScore = Math.min(15, components.length * 4)
+  const revealScore = components.includes('StepReveal') ? 6 : 0
+  const visualScore = Math.round(visualCoverage * 20)
   const structureScore = Math.min(30, slides.length * 5)
   const densityPenalty = denseSlides.length * 8
   const severityPenalty = issueList.reduce((sum, item) => sum + (item.severity === 'error' ? 24 : item.severity === 'warning' ? 10 : 3), 0)
-  const score = clamp(45 + structureScore + componentScore + revealScore - densityPenalty - severityPenalty, 0, 100)
+  const score = clamp(35 + structureScore + componentScore + revealScore + visualScore - densityPenalty - severityPenalty, 0, 100)
 
   return {
     score,
@@ -263,6 +385,11 @@ export function analyzeSource(source = '') {
       slideCount: slides.length,
       componentCount: components.length,
       components,
+      deliveryMode,
+      densityLimit,
+      visualSlideCount: visualSlides.length,
+      visualCoverage: Math.round(visualCoverage * 100),
+      slopPhraseCount: detectedSlop.length,
       averageWordsPerSlide: wordsBySlide.length ? Math.round(wordsBySlide.reduce((sum, count) => sum + count, 0) / wordsBySlide.length) : 0,
       maxWordsOnSlide: wordsBySlide.length ? Math.max(...wordsBySlide) : 0,
     },
@@ -272,18 +399,19 @@ export function analyzeSource(source = '') {
 }
 
 export function createQualityReport(input = '') {
-  const source = typeof input === 'string' ? input : input.source
-  const report = analyzeSource(source)
+  const options = typeof input === 'string' ? { source: input } : input
+  const report = analyzeSource(options)
 
   return {
     ...report,
     generatedAt: null,
-    heuristicsVersion: 'studio-harness-0.1',
+    heuristicsVersion: 'presentation-quality-0.2',
     checklist: [
       checklistItem('Native Slidev source', report.metrics.slideCount > 0 && report.issues.every((item) => item.id !== 'missing-frontmatter')),
-      checklistItem('Reusable component signal', report.metrics.components.length > 0),
-      checklistItem('Local/live audience path', report.metrics.components.includes('QuickPoll')),
-      checklistItem('Reasonable slide density', report.metrics.maxWordsOnSlide <= 120),
+      checklistItem('Audience and delivery mode', report.issues.every((item) => item.id !== 'missing-intent')),
+      checklistItem('Meaningful visuals on half of substantive slides', report.metrics.visualCoverage >= 50),
+      checklistItem(`Visible copy within ${report.metrics.deliveryMode} budget`, report.metrics.slideCount > 0 && report.metrics.maxWordsOnSlide <= report.metrics.densityLimit),
+      checklistItem('No formulaic AI phrases', report.metrics.slideCount > 0 && report.metrics.slopPhraseCount === 0),
     ],
   }
 }
@@ -338,14 +466,16 @@ function createDraftDeck({ title, template, plan }) {
   return {
     title,
     author: 'Glyde',
+    audience: plan.intent.audience,
+    deliveryMode: plan.intent.deliveryMode,
     description: plan.brief,
     slides: [
       {
         type: 'title',
         eyebrow: template.kicker,
         title,
-        body: sentenceFromBrief(plan.brief, `A deterministic Studio draft for ${template.audience}.`),
-        pills: ['Native Slidev', 'Skill plan', 'Local preview'],
+        body: sentenceFromBrief(plan.brief, `A focused draft for ${plan.intent.audience}.`),
+        pills: [plan.intent.deliveryMode === 'presented' ? 'Speaker-led' : 'Self-guided', 'Visual-first', 'Editable source'],
       },
       {
         type: 'two-column',
@@ -372,6 +502,19 @@ function createDraftDeck({ title, template, plan }) {
         body: 'The harness does not pretend to be a full reviewer. It gives the Studio UI fast, explainable checks that help developers revise source confidently.',
       },
       {
+        type: 'evidenceChart',
+        title: 'Visible copy budget by delivery mode',
+        takeaway: plan.intent.deliveryMode === 'presented'
+          ? 'This speaker-led draft targets no more than 65 visible words per slide.'
+          : 'This self-guided draft allows context while staying below 100 visible words per slide.',
+        unit: ' words',
+        source: 'Glyde presentation quality contract',
+        data: [
+          { label: 'Presented', value: 65, color: '#3057D5' },
+          { label: 'Viewed', value: 100, color: '#8B5CF6' },
+        ],
+      },
+      {
         type: 'poll',
         title: 'Local Session Check',
         promptTitle: 'What should the team inspect first?',
@@ -382,9 +525,9 @@ function createDraftDeck({ title, template, plan }) {
       },
       {
         type: 'closing',
-        title: 'Ready For Studio UI',
-        heading: 'The harness is deterministic, inspectable, and LLM-ready.',
-        body: 'React can call one stable module for templates, plans, draft source, quality reports, and local session simulation.',
+        title: 'Ready For Review',
+        heading: 'One source drives the plan, draft, quality report, and session preview.',
+        body: 'Every output stays inspectable, reproducible, and grounded in the audience and delivery mode.',
         bullets: [
           'Template metadata comes with skill IDs and source paths',
           'Drafts use native Slidev and shared component names',
@@ -409,6 +552,8 @@ theme: default
 title: "${escapeYaml(deck.title)}"
 titleTemplate: '%s'
 author: "${escapeYaml(deck.author)}"
+glydeAudience: "${escapeYaml(deck.audience)}"
+glydeDeliveryMode: "${escapeYaml(deck.deliveryMode)}"
 download: false
 fonts:
   sans: Inter
@@ -447,6 +592,8 @@ function renderSlide(slide) {
     return renderStepsSlide(slide)
   if (slide.type === 'section')
     return renderSectionSlide(slide)
+  if (slide.type === 'evidenceChart')
+    return renderEvidenceChartSlide(slide)
   if (slide.type === 'poll')
     return renderPollSlide(slide)
   if (slide.type === 'closing')
@@ -466,9 +613,9 @@ function renderTitleSlide(slide) {
     </div>
   </div>
   <div class="glyde-card">
-    <p class="glyde-eyebrow">orchestration harness</p>
-    <h2 class="!mt-2">Plan, draft, inspect, simulate.</h2>
-    <p class="!mb-0">The source stays plain Slidev while the Studio UI gets structured metadata.</p>
+    <p class="glyde-eyebrow">authoring contract</p>
+    <h2 class="!mt-2">Audience, evidence, visuals, motion.</h2>
+    <p class="!mb-0">The source stays plain Slidev while every quality decision remains explicit.</p>
   </div>
 </section>`
 }
@@ -530,6 +677,18 @@ function renderPollSlide(slide) {
 </div>`
 }
 
+function renderEvidenceChartSlide(slide) {
+  return `<section class="glyde-slide px-10 py-8">
+  <EvidenceChart
+    title="${escapeHtml(slide.title)}"
+    takeaway="${escapeHtml(slide.takeaway)}"
+    unit="${escapeHtml(slide.unit)}"
+    source="${escapeHtml(slide.source)}"
+    :data='${escapeVueProp(slide.data)}'
+  />
+</section>`
+}
+
 function renderClosingSlide(slide) {
   return `# ${escapeHtml(slide.title)}
 
@@ -557,10 +716,80 @@ function splitSlides(source) {
 }
 
 function stripMarkup(value) {
-  return String(value || '')
+  return visibleComponentText(String(value || ''))
     .replace(/<style>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/[{}[\]:"'=()/.,!?;#`*-]/g, ' ')
+}
+
+const visibleDirectProps = new Set([
+  'body',
+  'caption',
+  'detail',
+  'eyebrow',
+  'heading',
+  'label',
+  'prompt-body',
+  'prompt-title',
+  'question',
+  'source',
+  'takeaway',
+  'title',
+  'unit',
+])
+
+const visibleCollectionProps = new Set(['bullets', 'cards', 'data', 'highlights', 'items', 'options', 'pills', 'steps'])
+
+function decodeAttribute(value) {
+  return String(value || '')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&')
+}
+
+function collectVisibleValues(value, key = '') {
+  if (Array.isArray(value))
+    return value.flatMap(item => collectVisibleValues(item))
+  if (value && typeof value === 'object') {
+    return Object.entries(value).flatMap(([childKey, childValue]) => {
+      const normalizedKey = childKey.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
+      if (visibleDirectProps.has(normalizedKey) || normalizedKey === 'value')
+        return collectVisibleValues(childValue, normalizedKey)
+      if (Array.isArray(childValue) || (childValue && typeof childValue === 'object'))
+        return collectVisibleValues(childValue, normalizedKey)
+      return []
+    })
+  }
+  if ((typeof value === 'string' || typeof value === 'number') && (key || typeof value === 'string'))
+    return [String(value)]
+  return []
+}
+
+function visibleComponentText(value) {
+  return value.replace(/<([A-Z][A-Za-z0-9]*)\b([\s\S]*?)\/?\s*>/g, (_tag, _name, attributes) => {
+    const visible = []
+    for (const match of attributes.matchAll(/([:@]?[A-Za-z][\w-]*)\s*=\s*(["'])([\s\S]*?)\2/g)) {
+      const propName = match[1]
+        .replace(/^[:@]/, '')
+        .replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
+      const propValue = decodeAttribute(match[3])
+      if (visibleDirectProps.has(propName)) {
+        visible.push(propValue)
+        continue
+      }
+      if (!visibleCollectionProps.has(propName))
+        continue
+      try {
+        visible.push(...collectVisibleValues(JSON.parse(propValue)))
+      }
+      catch {
+        visible.push(propValue)
+      }
+    }
+    return ` ${visible.join(' ')} `
+  })
 }
 
 function tokenize(value) {

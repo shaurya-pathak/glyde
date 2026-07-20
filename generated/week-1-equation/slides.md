@@ -3,6 +3,8 @@ theme: default
 title: "Week 1 Foundation: Interactive Linear Functions"
 titleTemplate: '%s'
 author: "Glyde"
+glydeAudience: "Secondary-school learners encountering slope-intercept form"
+glydeDeliveryMode: "presented"
 download: false
 fonts:
   sans: Inter
@@ -183,7 +185,7 @@ defaults:
     </div>
   </div>
   <div class="glyde-card">
-    <p class="glyde-eyebrow">week 1 proof</p>
+    <p class="glyde-eyebrow">runtime evidence</p>
     <h2 class="!mt-2">The source is structured. The output stays editable.</h2>
     <p class="!mb-0">Glyde owns the generation workflow while Slidev remains the presentation format.</p>
   </div>
@@ -246,7 +248,7 @@ class: px-10 py-8 glyde-slide
     :steps='[{"label":"Read JSON","body":"Load the deck description and validate that it contains slides."},{"label":"Render Markdown","body":"Turn each typed slide into native Slidev markdown and Vue component props."},{"label":"Copy Product Kit","body":"Copy shared components, styles, and theme tokens into the generated deck."},{"label":"Build","body":"Use the normal Slidev build path as the final proof."}]'
   ></StepReveal>
   <div class="glyde-card">
-    <p class="glyde-eyebrow">why it matters</p>
+    <p class="glyde-eyebrow">implementation note</p>
     <h3>No UI required yet.</h3>
     <p>Week 1 proves the controlled rendering foundation before adding an authoring interface.</p>
   </div>
