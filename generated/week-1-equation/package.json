@@ -1,0 +1,14 @@
+{
+  "name": "glyde-generated-week-1-equation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open false",
+    "build": "slidev build slides.md"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.1.0",
+    "@slidev/theme-default": "^0.25.0",
+    "three": "^0.184.0"
+  }
+}

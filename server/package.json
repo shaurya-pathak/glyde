@@ -1,0 +1,14 @@
+{
+  "name": "glyde-session-server",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.ts",
+    "start": "node src/index.ts"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  }
+}

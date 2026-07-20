@@ -1,0 +1,57 @@
+{
+  "name": "glyde",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shaurya-pathak/glyde.git"
+  },
+  "homepage": "https://github.com/shaurya-pathak/glyde#readme",
+  "bugs": "https://github.com/shaurya-pathak/glyde/issues",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev examples/epiq-cloud-transformation/slides.md --open false",
+    "build": "slidev build examples/epiq-cloud-transformation/slides.md",
+    "export": "slidev export examples/epiq-cloud-transformation/slides.md",
+    "check:fit": "node scripts/check-slide-fit.mjs",
+    "glyde:generate": "node scripts/generate-deck.mjs",
+    "glyde:dev": "slidev generated/demo/slides.md --open false",
+    "glyde:build": "slidev build generated/demo/slides.md",
+    "demo:sync": "node scripts/sync-demo-decks.mjs",
+    "demo:dev": "npm run demo:sync && vite --host 127.0.0.1 --port 3040",
+    "demo:build-decks": "node scripts/build-demo-decks.mjs",
+    "demo:build": "npm run demo:build-decks && npm run demo:sync && vite build",
+    "demo:preview": "npm run demo:build && vite preview --host 127.0.0.1 --port 3040",
+    "week1:generate": "node scripts/generate-deck.mjs --input fixtures/week-1-equation.json --slug week-1-equation",
+    "week1:dev": "npm run week1:preview",
+    "week1:build": "slidev build generated/week-1-equation/slides.md",
+    "week1:check-fit": "npm run week1:build && node scripts/check-slide-fit.mjs --skip-build --dist generated/week-1-equation/dist",
+    "week1:preview": "node scripts/serve-static.mjs generated/week-1-equation/dist 3031",
+    "epiq:generate": "node scripts/generate-deck.mjs --input fixtures/epiq-cloud-transformation.json --slug epiq-cloud-transformation --theme themes/epiq/theme.json",
+    "epiq:build": "slidev build generated/epiq-cloud-transformation/slides.md",
+    "epiq:check-fit": "npm run epiq:build && node scripts/check-slide-fit.mjs --skip-build --dist generated/epiq-cloud-transformation/dist",
+    "epiq:preview": "node scripts/serve-static.mjs generated/epiq-cloud-transformation/dist 3032",
+    "iphone:generate": "node scripts/generate-deck.mjs --input fixtures/iphone-component-tour.json --slug iphone-component-tour",
+    "iphone:build": "slidev build generated/iphone-component-tour/slides.md",
+    "iphone:check-fit": "npm run iphone:build && node scripts/check-slide-fit.mjs --skip-build --dist generated/iphone-component-tour/dist",
+    "iphone:preview": "node scripts/serve-static.mjs generated/iphone-component-tour/dist 3033",
+    "glyde:server": "npm run dev --prefix server"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.1.0",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-core": "^1.54.2",
+    "three": "^0.184.0"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "three": "^0.184.0",
+    "vite": "^7.3.2"
+  }
+}

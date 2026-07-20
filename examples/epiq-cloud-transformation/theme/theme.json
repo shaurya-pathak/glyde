@@ -1,0 +1,172 @@
+{
+  "name": "epiq-enterprise",
+  "version": "0.1.0",
+  "source": {
+    "brand": "Epiq",
+    "url": "https://epiqinfo.com/",
+    "notes": [
+      "Enterprise cloud, ERP, and digital transformation positioning.",
+      "Clean white/light-gray surfaces with vivid blue action color and muted dark typography.",
+      "Inter Tight headings, Helvetica body copy, compact uppercase labels, rounded cards, service-grid composition."
+    ]
+  },
+  "personality": {
+    "tone": "confident, modern, enterprise, clear, consultative",
+    "avoid": [
+      "playful consumer-app styling",
+      "overly decorative gradients",
+      "dense text blocks",
+      "fragile high-contrast neon palettes",
+      "education-only visual language"
+    ]
+  },
+  "colors": {
+    "background": "#F5F5F5",
+    "backgroundAlt": "#F5F5F1",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#F7F8FF",
+    "surfaceAccent": "#DEE0FF",
+    "primary": "#010ED0",
+    "primaryHover": "#1863DC",
+    "primarySoft": "#AFC6E6",
+    "text": "#0A0D31",
+    "textSecondary": "#242627",
+    "muted": "#5F6567",
+    "border": "rgba(0, 0, 0, 0.15)",
+    "shadow": "rgba(0, 0, 0, 0.12)",
+    "success": "#1DAE22",
+    "warning": "#FF9800",
+    "white": "#FFFFFF",
+    "black": "#000000"
+  },
+  "typography": {
+    "headingFamily": "\"Inter Tight\", \"Inter\", system-ui, sans-serif",
+    "bodyFamily": "Helvetica, Arial, system-ui, sans-serif",
+    "monoFamily": "\"IBM Plex Mono\", \"SFMono-Regular\", Consolas, monospace",
+    "h1": {
+      "fontSize": "60px",
+      "fontWeight": 600,
+      "lineHeight": 1,
+      "letterSpacing": "-1px"
+    },
+    "h2": {
+      "fontSize": "48px",
+      "fontWeight": 700,
+      "lineHeight": 1.2,
+      "letterSpacing": "0px"
+    },
+    "h3": {
+      "fontSize": "30px",
+      "fontWeight": 600,
+      "lineHeight": 1.2,
+      "letterSpacing": "0px"
+    },
+    "body": {
+      "fontSize": "16px",
+      "fontWeight": 400,
+      "lineHeight": 1.4,
+      "letterSpacing": "0px"
+    },
+    "eyebrow": {
+      "fontSize": "10px",
+      "fontWeight": 600,
+      "lineHeight": 1.7,
+      "letterSpacing": "1px",
+      "textTransform": "uppercase"
+    }
+  },
+  "layout": {
+    "slideWidth": 1280,
+    "slideHeight": 720,
+    "margin": "56px",
+    "gridGap": "24px",
+    "sectionGap": "32px",
+    "contentMaxWidth": "1120px",
+    "radius": {
+      "small": "10px",
+      "medium": "16px",
+      "large": "24px",
+      "pill": "999px"
+    },
+    "shadow": {
+      "card": "0 24px 60px rgba(0, 0, 0, 0.10)",
+      "button": "0 14px 30px rgba(1, 14, 208, 0.22)"
+    }
+  },
+  "components": {
+    "button": {
+      "background": "#010ED0",
+      "color": "#FFFFFF",
+      "borderRadius": "999px",
+      "padding": "12px 20px",
+      "fontWeight": 600
+    },
+    "secondaryButton": {
+      "background": "#FFFFFF",
+      "color": "#0A0D31",
+      "border": "1px solid rgba(0, 0, 0, 0.15)"
+    },
+    "card": {
+      "background": "#FFFFFF",
+      "border": "1px solid rgba(0, 0, 0, 0.15)",
+      "borderRadius": "24px",
+      "shadow": "0 24px 60px rgba(0, 0, 0, 0.10)",
+      "padding": "28px"
+    },
+    "metric": {
+      "numberColor": "#010ED0",
+      "labelColor": "#5F6567",
+      "surface": "#FFFFFF"
+    },
+    "callout": {
+      "background": "#DEE0FF",
+      "color": "#0A0D31",
+      "accent": "#010ED0"
+    },
+    "poll": {
+      "surface": "#FFFFFF",
+      "selected": "#DEE0FF",
+      "revealed": "#010ED0",
+      "success": "#1DAE22",
+      "warning": "#FF9800"
+    }
+  },
+  "slidePatterns": {
+    "hero": {
+      "background": "#F5F5F5",
+      "composition": "left-aligned headline with supporting copy, action row, and right-side product/service proof panel",
+      "preferredAccents": ["#010ED0", "#DEE0FF"]
+    },
+    "sectionDivider": {
+      "background": "#0A0D31",
+      "text": "#FFFFFF",
+      "accent": "#DEE0FF"
+    },
+    "serviceGrid": {
+      "columns": 3,
+      "surface": "#FFFFFF",
+      "accent": "#010ED0",
+      "description": "Rounded cards for service categories, each with concise heading, icon/label, and one-sentence value."
+    },
+    "metrics": {
+      "composition": "large numeric proof points with compact labels",
+      "numberColor": "#010ED0",
+      "surface": "#FFFFFF"
+    },
+    "interactive": {
+      "surface": "#FFFFFF",
+      "accent": "#010ED0",
+      "description": "Use interactive components inside restrained enterprise cards, not playful game-like panels."
+    }
+  },
+  "generationRules": [
+    "Use native Slidev markdown, Vue components, CSS, and assets as the source format.",
+    "Every generated deck should load this theme contract before skills write slides.",
+    "Prefer crisp enterprise layouts: hero, service grid, metrics, process steps, comparison, case study, and interactive poll.",
+    "Use primary blue for CTAs, active states, and important highlights only.",
+    "Use green for success/positive state and orange for warning/attention state.",
+    "Keep headings short and confident; use body copy for explanation.",
+    "Use white or light-gray backgrounds for most slides; reserve deep navy for section dividers or high-emphasis moments.",
+    "Avoid adding a separate custom deck schema; skills should generate native Slidev source that obeys this theme."
+  ]
+}

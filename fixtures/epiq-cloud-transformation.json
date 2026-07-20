@@ -1,0 +1,168 @@
+{
+  "title": "Epiq Cloud and ERP Transformation Briefing",
+  "author": "Glyde",
+  "description": "A generated Slidev executive briefing for Epiq, based on public positioning from epiqinfo.com.",
+  "slides": [
+    {
+      "type": "title",
+      "eyebrow": "Epiq executive briefing",
+      "title": "Cloud and ERP transformation with less operational drag",
+      "body": "A customer-facing story for aligning JD Edwards, Oracle Fusion, NetSuite, AWS, integration, and managed services around measurable business outcomes.",
+      "pills": [
+        "JD Edwards",
+        "NetSuite",
+        "AWS"
+      ],
+      "proofEyebrow": "public proof points",
+      "proofTitle": "20+ years, 98% satisfaction, 1,500+ projects.",
+      "proofBody": "The deck turns Epiq's public site signals into a reusable generated Slidev narrative."
+    },
+    {
+      "type": "viteShowcase",
+      "eyebrow": "Vite + Vue proof",
+      "title": "A live transformation simulator inside the deck",
+      "scenarios": [
+        {
+          "label": "Stabilize core operations",
+          "platform": "JD Edwards",
+          "focus": "ERP modernization",
+          "value": 78,
+          "risk": 38,
+          "speed": 64
+        },
+        {
+          "label": "Move finance to cloud",
+          "platform": "NetSuite",
+          "focus": "Cloud ERP",
+          "value": 84,
+          "risk": 30,
+          "speed": 72
+        },
+        {
+          "label": "Modernize the landing zone",
+          "platform": "AWS",
+          "focus": "Cloud operations",
+          "value": 74,
+          "risk": 28,
+          "speed": 80
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Why Customers Engage Epiq",
+      "cards": [
+        {
+          "eyebrow": "modernization",
+          "title": "Cloud and ERP programs are now operating-model work",
+          "body": "Epiq positions transformation around cloud, ERP, and process optimization, not isolated technical upgrades."
+        },
+        {
+          "eyebrow": "platform depth",
+          "title": "Enterprise systems need specialized partners",
+          "body": "The service mix centers on JD Edwards, Oracle Fusion, NetSuite, AWS, integrations, migrations, and managed services."
+        },
+        {
+          "eyebrow": "continuity",
+          "title": "Implementation must connect to long-term support",
+          "body": "The strongest story is one partner across roadmap, delivery, migration, integration, and continuous operations."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Epiq At A Glance",
+      "cards": [
+        {
+          "eyebrow": "20+ years",
+          "title": "Proven track record",
+          "body": "Position experience as risk reduction for ERP and cloud transformation leaders."
+        },
+        {
+          "eyebrow": "98%",
+          "title": "Customer satisfaction",
+          "body": "Use satisfaction as the proof point for consulting quality and post-launch responsiveness."
+        },
+        {
+          "eyebrow": "1,500+",
+          "title": "Completed projects",
+          "body": "Translate delivery volume into confidence across complex enterprise environments."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Transformation Model",
+      "stepTitle": "Assess, modernize, operate",
+      "steps": [
+        {
+          "label": "Assess",
+          "body": "Map the current platform, operational pain, readiness, risk, and value."
+        },
+        {
+          "label": "Design",
+          "body": "Define the cloud, ERP, integration, and reporting roadmap around business outcomes."
+        },
+        {
+          "label": "Modernize",
+          "body": "Deliver implementation, migration, integration, automation, and process improvements."
+        },
+        {
+          "label": "Operate",
+          "body": "Support the environment after launch with managed services and continuous optimization."
+        }
+      ],
+      "sideEyebrow": "narrative use",
+      "sideTitle": "The deck sells a repeatable operating rhythm.",
+      "sideBody": "This turns a broad service portfolio into a simple executive sequence a buyer can remember."
+    },
+    {
+      "type": "cards",
+      "title": "Service Portfolio",
+      "cards": [
+        {
+          "eyebrow": "ERP",
+          "title": "JD Edwards and NetSuite",
+          "body": "Implementation, consulting, support, upgrades, and process alignment for enterprise platforms."
+        },
+        {
+          "eyebrow": "cloud",
+          "title": "AWS and migration services",
+          "body": "Cloud readiness, migration, managed operations, cost optimization, and security posture."
+        },
+        {
+          "eyebrow": "operations",
+          "title": "Managed services",
+          "body": "Post-launch support that keeps systems stable while business requirements keep changing."
+        }
+      ]
+    },
+    {
+      "type": "poll",
+      "title": "Discovery Check",
+      "eyebrow": "interactive proof",
+      "promptTitle": "What does this buyer need first?",
+      "promptBody": "Use this as a live executive-workshop moment inside the generated deck.",
+      "pollId": "epiq-transformation-priority",
+      "question": "Which transformation priority should Epiq lead with?",
+      "options": [
+        "ERP implementation and process redesign",
+        "Cloud migration and managed operations",
+        "Integration, reporting, and automation"
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Ready Narrative",
+      "eyebrow": "generated asset",
+      "heading": "A company-specific deck from a reusable theme.",
+      "body": "This is not a hand-built presentation. It is a theme plus structured deck data rendered into native Slidev.",
+      "listEyebrow": "ready to iterate",
+      "bullets": [
+        "Theme contract lives in themes/epiq/theme.json",
+        "Deck source lives in fixtures/epiq-cloud-transformation.json",
+        "Generated Slidev output lives in generated/epiq-cloud-transformation"
+      ]
+    }
+  ]
+}

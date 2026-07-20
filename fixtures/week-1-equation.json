@@ -1,0 +1,86 @@
+{
+  "title": "Week 1 Foundation: Interactive Linear Functions",
+  "author": "Glyde",
+  "description": "A controlled Slidev proof deck generated from JSON, with a reusable equation component as the main interaction.",
+  "slides": [
+    {
+      "type": "title",
+      "eyebrow": "week 1 milestone",
+      "title": "JSON to interactive equations",
+      "body": "This deck proves that Glyde can take a JSON deck description, output native Slidev markdown, and render reusable Vue components.",
+      "pills": ["JSON input", "Native Slidev", "Vue component proof"],
+      "proofTitle": "The source is structured. The output stays editable.",
+      "proofBody": "Glyde owns the generation workflow while Slidev remains the presentation format."
+    },
+    {
+      "type": "cards",
+      "title": "Foundation Checks",
+      "cards": [
+        {
+          "eyebrow": "controlled render",
+          "title": "Slidev is the runtime",
+          "body": "The generated project builds through the normal Slidev CLI instead of a custom viewer."
+        },
+        {
+          "eyebrow": "structured source",
+          "title": "JSON drives the deck",
+          "body": "Slide type, copy, props, and equation settings come from this JSON file."
+        },
+        {
+          "eyebrow": "reusable kit",
+          "title": "Components come from product/",
+          "body": "Generated decks copy the shared Glyde component kit into their own workspace."
+        }
+      ]
+    },
+    {
+      "type": "equation",
+      "title": "Equation Proof Point",
+      "eyebrow": "interactive equation",
+      "equation": "y = mx + b",
+      "body": "Move the sliders for m and b. The graph changes in place, inside the generated Slidev deck.",
+      "pills": ["m controls slope", "b controls intercept", "same markdown stays editable"],
+      "graphTitle": "Linear function explorer",
+      "graphSubtitle": "The linear preset is selected from JSON and rendered by the Vue component.",
+      "preset": "linear",
+      "height": 360
+    },
+    {
+      "type": "steps",
+      "title": "Generation Pipeline",
+      "stepTitle": "JSON to rendered deck",
+      "steps": [
+        {
+          "label": "Read JSON",
+          "body": "Load the deck description and validate that it contains slides."
+        },
+        {
+          "label": "Render Markdown",
+          "body": "Turn each typed slide into native Slidev markdown and Vue component props."
+        },
+        {
+          "label": "Copy Product Kit",
+          "body": "Copy shared components, styles, and theme tokens into the generated deck."
+        },
+        {
+          "label": "Build",
+          "body": "Use the normal Slidev build path as the final proof."
+        }
+      ],
+      "sideTitle": "No UI required yet.",
+      "sideBody": "Week 1 proves the controlled rendering foundation before adding an authoring interface."
+    },
+    {
+      "type": "closing",
+      "title": "Week 1 Readiness",
+      "heading": "This is ready to show as the foundation milestone.",
+      "body": "The proof is intentionally small: structured input, native output, reusable component, successful build.",
+      "bullets": [
+        "JSON deck description exists",
+        "Generated Slidev markdown exists",
+        "Interactive equation component renders from props",
+        "Generated deck builds with Slidev"
+      ]
+    }
+  ]
+}

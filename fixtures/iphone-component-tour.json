@@ -1,0 +1,119 @@
+{
+  "title": "iPhone 3D Component Tour",
+  "author": "Glyde",
+  "description": "A generated Slidev deck that demonstrates a keynote-style Vite and Three.js iPhone hardware walkthrough.",
+  "slides": [
+    {
+      "type": "title",
+      "eyebrow": "Vite-powered product story",
+      "title": "A keynote-style 3D hardware tour",
+      "body": "Each slide rotates the model to a specific iPhone component, stops there, and presents focused narration like a product keynote.",
+      "pills": [
+        "Three.js",
+        "Vue state",
+        "Slidev"
+      ],
+      "proofEyebrow": "what it proves",
+      "proofTitle": "A deck can choreograph a live 3D model.",
+      "proofBody": "The model is rendered by WebGL inside Slidev, not exported as video or static imagery."
+    },
+    {
+      "type": "iphoneKeynote",
+      "mode": "sequence",
+      "activeId": "screen",
+      "eyebrow": "01 / Display",
+      "title": "The front glass comes alive",
+      "body": "Slidev advances to the display chapter, the phone rotates forward, and the screen surface becomes the visual focus.",
+      "highlights": [
+        {
+          "id": "screen",
+          "label": "Edge-to-edge display",
+          "detail": "A live screen texture, rounded glass geometry, and dynamic-island detail are grouped as one presentable component.",
+          "color": "#29B6F6"
+        }
+      ]
+    },
+    {
+      "type": "iphoneKeynote",
+      "mode": "sequence",
+      "activeId": "camera",
+      "eyebrow": "02 / Camera",
+      "title": "The camera system turns into view",
+      "body": "The model spins to the rear hardware and settles, giving the presenter a clean moment to explain the lens cluster.",
+      "highlights": [
+        {
+          "id": "camera",
+          "label": "Camera system",
+          "detail": "The camera plateau and individual lens meshes are highlighted together so the rear module reads as a single feature.",
+          "color": "#8B5CF6"
+        }
+      ]
+    },
+    {
+      "type": "iphoneKeynote",
+      "mode": "sequence",
+      "activeId": "buttons",
+      "eyebrow": "03 / Controls",
+      "title": "Side controls get their own beat",
+      "body": "The chassis rotates to a side profile and pauses on the physical controls instead of hiding them in a generic render.",
+      "highlights": [
+        {
+          "id": "buttons",
+          "label": "Side controls",
+          "detail": "Volume, action, and power controls are separate meshes, so the story can isolate tactile hardware moments.",
+          "color": "#10B981"
+        }
+      ]
+    },
+    {
+      "type": "iphoneKeynote",
+      "mode": "sequence",
+      "activeId": "connector",
+      "eyebrow": "04 / Charging",
+      "title": "Charging is the closing detail",
+      "body": "The phone tips to the lower edge and stops on the connector, making the charging port the hero of the slide.",
+      "highlights": [
+        {
+          "id": "connector",
+          "label": "USB-C and speaker detail",
+          "detail": "The bottom port and speaker openings are grouped for a clear charging and I/O story.",
+          "color": "#F97316"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Why This Shows Vite Power",
+      "cards": [
+        {
+          "eyebrow": "choreography",
+          "title": "Slides control the model",
+          "body": "Each slide sets an active component, pose, highlight color, and narration through generated props."
+        },
+        {
+          "eyebrow": "runtime",
+          "title": "The render loop is live",
+          "body": "Three.js runs inside the presentation with lighting, geometry, responsive canvas sizing, and GPU rendering."
+        },
+        {
+          "eyebrow": "reuse",
+          "title": "The pattern is reusable",
+          "body": "A generated deck can sequence any modeled product through component-specific story slides."
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Reusable 3D Story Pattern",
+      "eyebrow": "ready to extend",
+      "heading": "This now behaves like a product keynote.",
+      "body": "The same pattern can support exploded views, product configurators, annotated hardware demos, or customer-specific 3D storytelling.",
+      "listEyebrow": "assets produced",
+      "bullets": [
+        "Reusable Vue and Three.js component in product/components/IPhoneSpin.vue",
+        "Structured sequence deck in fixtures/iphone-component-tour.json",
+        "Generated presentation in generated/iphone-component-tour"
+      ]
+    }
+  ]
+}
